@@ -1,0 +1,1544 @@
+{
+  "release": "V22",
+  "schema_version": 1,
+  "purpose": "Canonical cumulative LHS/RHS dependency inheritance for first-order individual intelligence F1-F5.",
+  "first_order_rules": {
+    "F1": "RHS-only market diagnosis dependencies. No LHS input.",
+    "F2": "LHS-only order-flow and placement dependencies. No RHS feature input and no F1 model output, direction, confirmation, approval or confidence field. F1/F2 pairing is only second-order Function RL.",
+    "F3": "Inherits F1 RHS and F2 LHS canonical dependency calculations, then adds F3 requirements.",
+    "F4": "Inherits F1-F3 canonical dependency calculations, then adds F4 requirements.",
+    "F5": "Inherits F1-F4 canonical dependency calculations, then adds F5 requirements."
+  },
+  "canonical_reuse": {
+    "identity": "(dependency_layer, payload_path)",
+    "producer_rule": "One canonical producer per layer/path; all authorized functions may consume the same produced value.",
+    "consumer_alias_rule": "Names may differ by function, but do not create duplicate producers.",
+    "freshness_rule": "For a shared path use the strictest max_age_ms in each consumer registry.",
+    "missing_rule": "Missing/stale/future/undefined producer fields remain null or UNKNOWN; do not invent values.",
+    "record_rule": "RHS1 trade records and LHS5 execution/order records are actual records supplied separately to functions that need trade context; they are not ordinary market DNN feature vectors."
+  },
+  "prohibited_first_order_inputs": [
+    "F1/F2/F3/F4/F5 model predictions",
+    "another function final decision",
+    "another function authorization/approval/release decision",
+    "Function RL output",
+    "MARL output"
+  ],
+  "allowed_first_order_inputs": [
+    "Canonical LHS1-LHS5 dependency values/records within the function scope",
+    "Canonical RHS5-RHS1 dependency values/records within the function scope",
+    "Calculated intermediate/partial dependency results required by the successor function"
+  ],
+  "higher_order_scope": {
+    "Function_RL": "Second-order combination and learning of function pairs and selected three-function groups. Functional decision linkages belong here, not inside first-order dependency feature registries.",
+    "MARL": "Third-order outer trade/no-trade decision layer. Existing training controller is unchanged."
+  },
+  "functions": {
+    "F1": {
+      "inherits_canonical_dependency_requirements_from": [],
+      "additional_requirement_owner": "RHS5-RHS1 derived market-diagnosis chain through RHS2",
+      "allowed_market_dependency_layers": [
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "canonical_market_feature_count": 22,
+      "canonical_market_feature_ids": [
+        {
+          "name": "bar_open",
+          "layer": "RHS5",
+          "path": "open",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_high",
+          "layer": "RHS5",
+          "path": "high",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_low",
+          "layer": "RHS5",
+          "path": "low",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_close",
+          "layer": "RHS5",
+          "path": "close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_volume",
+          "layer": "RHS5",
+          "path": "volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "range_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.range",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_change_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close_change",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "volume_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "open_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.open",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "high_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.high",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "low_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.low",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "close_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.close",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "volume_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.volume",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "open_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.open",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "high_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.high",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "low_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.low",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "close_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.close",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "volume_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.volume",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "trend_1m",
+          "layer": "RHS3",
+          "path": "timeframes.1.direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_contiguous",
+          "layer": "RHS3",
+          "path": "contiguous",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_direction",
+          "layer": "RHS2",
+          "path": "direction",
+          "max_age_ms": 120000
+        }
+      ],
+      "direct_individual_function_model_inputs": false,
+      "direct_individual_function_decisions_consumed": false,
+      "actual_trade_or_execution_records": [],
+      "feature_selection_note": "Only currently emitted canonical market fields are registered as active DNN features. Not-yet-produced calculations remain in requirement specifications and are not added as permanent null inputs."
+    },
+    "F2": {
+      "inherits_canonical_dependency_requirements_from": [],
+      "additional_requirement_owner": "LHS1-LHS4 order-flow and placement chain",
+      "allowed_market_dependency_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4"
+      ],
+      "canonical_market_feature_count": 34,
+      "canonical_market_feature_ids": [
+        {
+          "name": "ltp",
+          "layer": "LHS1",
+          "path": "price",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_bid",
+          "layer": "LHS1",
+          "path": "bid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_ask",
+          "layer": "LHS1",
+          "path": "ask",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "bid_depth_raw",
+          "layer": "LHS1",
+          "path": "bid_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "ask_depth_raw",
+          "layer": "LHS1",
+          "path": "ask_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_buy_qty",
+          "layer": "LHS1",
+          "path": "buy_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_sell_qty",
+          "layer": "LHS1",
+          "path": "sell_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_ticks",
+          "layer": "LHS2",
+          "path": "spread_ticks",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint",
+          "layer": "LHS2",
+          "path": "midpoint",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "mid_velocity",
+          "layer": "LHS2",
+          "path": "mid_velocity",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_imbalance",
+          "layer": "LHS2",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_imbalance",
+          "layer": "LHS2",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "buy_volume",
+          "layer": "LHS2",
+          "path": "buy_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "sell_volume",
+          "layer": "LHS2",
+          "path": "sell_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty",
+          "layer": "LHS2",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty",
+          "layer": "LHS2",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty",
+          "layer": "LHS2",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty",
+          "layer": "LHS2",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty",
+          "layer": "LHS2",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty",
+          "layer": "LHS2",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "book_valid",
+          "layer": "LHS3",
+          "path": "book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "window_ready",
+          "layer": "LHS3",
+          "path": "window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_known",
+          "layer": "LHS3",
+          "path": "flow_known",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_valid",
+          "layer": "LHS3",
+          "path": "spread_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_imbalance",
+          "layer": "LHS4",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_context_imbalance",
+          "layer": "LHS4",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_window_ready",
+          "layer": "LHS4",
+          "path": "conditions.window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_book_valid",
+          "layer": "LHS4",
+          "path": "conditions.book_valid",
+          "max_age_ms": 3000
+        }
+      ],
+      "direct_individual_function_model_inputs": false,
+      "direct_individual_function_decisions_consumed": false,
+      "actual_trade_or_execution_records": [],
+      "feature_selection_note": "First-order F2 feature registry is LHS1-LHS4 only. LHS5 is an execution/decision record layer, not F2 market feature input; historical function pairs remain second-order only."
+    },
+    "F3": {
+      "inherits_canonical_dependency_requirements_from": [
+        "F1",
+        "F2"
+      ],
+      "additional_requirement_owner": "F3 trade-state, SL and TP-specific requirements",
+      "allowed_market_dependency_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4",
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "canonical_market_feature_count": 56,
+      "canonical_market_feature_ids": [
+        {
+          "name": "bar_open",
+          "layer": "RHS5",
+          "path": "open",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_high",
+          "layer": "RHS5",
+          "path": "high",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_low",
+          "layer": "RHS5",
+          "path": "low",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_close",
+          "layer": "RHS5",
+          "path": "close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_volume",
+          "layer": "RHS5",
+          "path": "volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "range_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.range",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_change_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close_change",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "volume_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "open_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.open",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "high_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.high",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "low_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.low",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "close_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.close",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "volume_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.volume",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "open_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.open",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "high_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.high",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "low_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.low",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "close_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.close",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "volume_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.volume",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "trend_1m",
+          "layer": "RHS3",
+          "path": "timeframes.1.direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_contiguous",
+          "layer": "RHS3",
+          "path": "contiguous",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_direction",
+          "layer": "RHS2",
+          "path": "direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "ltp",
+          "layer": "LHS1",
+          "path": "price",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_bid",
+          "layer": "LHS1",
+          "path": "bid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_ask",
+          "layer": "LHS1",
+          "path": "ask",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "bid_depth_raw",
+          "layer": "LHS1",
+          "path": "bid_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "ask_depth_raw",
+          "layer": "LHS1",
+          "path": "ask_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_buy_qty",
+          "layer": "LHS1",
+          "path": "buy_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_sell_qty",
+          "layer": "LHS1",
+          "path": "sell_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_ticks",
+          "layer": "LHS2",
+          "path": "spread_ticks",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint",
+          "layer": "LHS2",
+          "path": "midpoint",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "mid_velocity",
+          "layer": "LHS2",
+          "path": "mid_velocity",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_imbalance",
+          "layer": "LHS2",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_imbalance",
+          "layer": "LHS2",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "buy_volume",
+          "layer": "LHS2",
+          "path": "buy_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "sell_volume",
+          "layer": "LHS2",
+          "path": "sell_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty",
+          "layer": "LHS2",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty",
+          "layer": "LHS2",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty",
+          "layer": "LHS2",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty",
+          "layer": "LHS2",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty",
+          "layer": "LHS2",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty",
+          "layer": "LHS2",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "book_valid",
+          "layer": "LHS3",
+          "path": "book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "window_ready",
+          "layer": "LHS3",
+          "path": "window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_known",
+          "layer": "LHS3",
+          "path": "flow_known",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_valid",
+          "layer": "LHS3",
+          "path": "spread_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_imbalance",
+          "layer": "LHS4",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_context_imbalance",
+          "layer": "LHS4",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_window_ready",
+          "layer": "LHS4",
+          "path": "conditions.window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_book_valid",
+          "layer": "LHS4",
+          "path": "conditions.book_valid",
+          "max_age_ms": 3000
+        }
+      ],
+      "direct_individual_function_model_inputs": false,
+      "direct_individual_function_decisions_consumed": false,
+      "actual_trade_or_execution_records": [
+        "RHS1",
+        "LHS5"
+      ],
+      "feature_selection_note": "Only currently emitted canonical market fields are registered as active DNN features. Not-yet-produced calculations remain in requirement specifications and are not added as permanent null inputs."
+    },
+    "F4": {
+      "inherits_canonical_dependency_requirements_from": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "additional_requirement_owner": "F4 inverse-movement, aggression and restoration requirements",
+      "allowed_market_dependency_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4",
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "canonical_market_feature_count": 59,
+      "canonical_market_feature_ids": [
+        {
+          "name": "bar_open",
+          "layer": "RHS5",
+          "path": "open",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_high",
+          "layer": "RHS5",
+          "path": "high",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_low",
+          "layer": "RHS5",
+          "path": "low",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_close",
+          "layer": "RHS5",
+          "path": "close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_volume",
+          "layer": "RHS5",
+          "path": "volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "range_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.range",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_change_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close_change",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "volume_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "open_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.open",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "high_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.high",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "low_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.low",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "close_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.close",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "volume_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.volume",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "open_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.open",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "high_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.high",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "low_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.low",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "close_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.close",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "volume_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.volume",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "trend_1m",
+          "layer": "RHS3",
+          "path": "timeframes.1.direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_contiguous",
+          "layer": "RHS3",
+          "path": "contiguous",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_direction",
+          "layer": "RHS2",
+          "path": "direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "ltp",
+          "layer": "LHS1",
+          "path": "price",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_bid",
+          "layer": "LHS1",
+          "path": "bid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_ask",
+          "layer": "LHS1",
+          "path": "ask",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "bid_depth_raw",
+          "layer": "LHS1",
+          "path": "bid_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "ask_depth_raw",
+          "layer": "LHS1",
+          "path": "ask_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_buy_qty",
+          "layer": "LHS1",
+          "path": "buy_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_sell_qty",
+          "layer": "LHS1",
+          "path": "sell_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_ticks",
+          "layer": "LHS2",
+          "path": "spread_ticks",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint",
+          "layer": "LHS2",
+          "path": "midpoint",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "mid_velocity",
+          "layer": "LHS2",
+          "path": "mid_velocity",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_imbalance",
+          "layer": "LHS2",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_imbalance",
+          "layer": "LHS2",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "buy_volume",
+          "layer": "LHS2",
+          "path": "buy_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "sell_volume",
+          "layer": "LHS2",
+          "path": "sell_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty",
+          "layer": "LHS2",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty",
+          "layer": "LHS2",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty",
+          "layer": "LHS2",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty",
+          "layer": "LHS2",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty",
+          "layer": "LHS2",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty",
+          "layer": "LHS2",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "book_valid",
+          "layer": "LHS3",
+          "path": "book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "window_ready",
+          "layer": "LHS3",
+          "path": "window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_known",
+          "layer": "LHS3",
+          "path": "flow_known",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_valid",
+          "layer": "LHS3",
+          "path": "spread_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_imbalance",
+          "layer": "LHS4",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_context_imbalance",
+          "layer": "LHS4",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_window_ready",
+          "layer": "LHS4",
+          "path": "conditions.window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_book_valid",
+          "layer": "LHS4",
+          "path": "conditions.book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint_change",
+          "layer": "LHS2",
+          "path": "mid_change",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_window_count",
+          "layer": "LHS2",
+          "path": "window_count",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_sequence_gap",
+          "layer": "LHS2",
+          "path": "sequence_gap",
+          "max_age_ms": 3000
+        }
+      ],
+      "direct_individual_function_model_inputs": false,
+      "direct_individual_function_decisions_consumed": false,
+      "actual_trade_or_execution_records": [
+        "RHS1",
+        "LHS5"
+      ],
+      "feature_selection_note": "Only currently emitted canonical market fields are registered as active DNN features. Not-yet-produced calculations remain in requirement specifications and are not added as permanent null inputs."
+    },
+    "F5": {
+      "inherits_canonical_dependency_requirements_from": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "additional_requirement_owner": "F5 renewed SL, renewed flow-led TP and reduced variable target quantity",
+      "allowed_market_dependency_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4",
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "canonical_market_feature_count": 59,
+      "canonical_market_feature_ids": [
+        {
+          "name": "bar_open",
+          "layer": "RHS5",
+          "path": "open",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_high",
+          "layer": "RHS5",
+          "path": "high",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_low",
+          "layer": "RHS5",
+          "path": "low",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_close",
+          "layer": "RHS5",
+          "path": "close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "bar_volume",
+          "layer": "RHS5",
+          "path": "volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "range_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.range",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_change_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close_change",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "close_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.close",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "volume_1m",
+          "layer": "RHS4",
+          "path": "timeframes.1.volume",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "open_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.open",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "high_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.high",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "low_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.low",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "close_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.close",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "volume_3m",
+          "layer": "RHS4",
+          "path": "timeframes.3.volume",
+          "max_age_ms": 240000
+        },
+        {
+          "name": "open_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.open",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "high_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.high",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "low_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.low",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "close_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.close",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "volume_5m",
+          "layer": "RHS4",
+          "path": "timeframes.5.volume",
+          "max_age_ms": 360000
+        },
+        {
+          "name": "trend_1m",
+          "layer": "RHS3",
+          "path": "timeframes.1.direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_contiguous",
+          "layer": "RHS3",
+          "path": "contiguous",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "rhs_direction",
+          "layer": "RHS2",
+          "path": "direction",
+          "max_age_ms": 120000
+        },
+        {
+          "name": "ltp",
+          "layer": "LHS1",
+          "path": "price",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_bid",
+          "layer": "LHS1",
+          "path": "bid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "best_ask",
+          "layer": "LHS1",
+          "path": "ask",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "bid_depth_raw",
+          "layer": "LHS1",
+          "path": "bid_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "ask_depth_raw",
+          "layer": "LHS1",
+          "path": "ask_depth",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_buy_qty",
+          "layer": "LHS1",
+          "path": "buy_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "aggressive_sell_qty",
+          "layer": "LHS1",
+          "path": "sell_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty_raw",
+          "layer": "LHS1",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_ticks",
+          "layer": "LHS2",
+          "path": "spread_ticks",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint",
+          "layer": "LHS2",
+          "path": "midpoint",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "mid_velocity",
+          "layer": "LHS2",
+          "path": "mid_velocity",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_imbalance",
+          "layer": "LHS2",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_imbalance",
+          "layer": "LHS2",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "buy_volume",
+          "layer": "LHS2",
+          "path": "buy_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "sell_volume",
+          "layer": "LHS2",
+          "path": "sell_volume",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_bid_qty",
+          "layer": "LHS2",
+          "path": "cancel_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "cancel_ask_qty",
+          "layer": "LHS2",
+          "path": "cancel_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_bid_qty",
+          "layer": "LHS2",
+          "path": "add_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "add_ask_qty",
+          "layer": "LHS2",
+          "path": "add_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_bid_qty",
+          "layer": "LHS2",
+          "path": "execute_bid_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "execute_ask_qty",
+          "layer": "LHS2",
+          "path": "execute_ask_qty",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "book_valid",
+          "layer": "LHS3",
+          "path": "book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "window_ready",
+          "layer": "LHS3",
+          "path": "window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_known",
+          "layer": "LHS3",
+          "path": "flow_known",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "spread_valid",
+          "layer": "LHS3",
+          "path": "spread_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_imbalance",
+          "layer": "LHS4",
+          "path": "flow_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "resting_context_imbalance",
+          "layer": "LHS4",
+          "path": "resting_imbalance",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_window_ready",
+          "layer": "LHS4",
+          "path": "conditions.window_ready",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_context_book_valid",
+          "layer": "LHS4",
+          "path": "conditions.book_valid",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "midpoint_change",
+          "layer": "LHS2",
+          "path": "mid_change",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_window_count",
+          "layer": "LHS2",
+          "path": "window_count",
+          "max_age_ms": 3000
+        },
+        {
+          "name": "flow_sequence_gap",
+          "layer": "LHS2",
+          "path": "sequence_gap",
+          "max_age_ms": 3000
+        }
+      ],
+      "direct_individual_function_model_inputs": false,
+      "direct_individual_function_decisions_consumed": false,
+      "actual_trade_or_execution_records": [
+        "RHS1",
+        "LHS5"
+      ],
+      "feature_selection_note": "Only currently emitted canonical market fields are registered as active DNN features. Not-yet-produced calculations remain in requirement specifications and are not added as permanent null inputs."
+    }
+  },
+  "registry_validation": {
+    "F1_RHS_only": true,
+    "F2_LHS_only": true,
+    "F2_no_function_outputs": true,
+    "F3_inherits_F1_F2": true,
+    "F4_inherits_F1_F3": true,
+    "F5_inherits_F1_F4": true
+  }
+}

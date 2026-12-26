@@ -1,0 +1,120 @@
+{
+  "release": "V22",
+  "scope": "F4 dependency mapping correction and replacement of generic F5 individual-intelligence baseline; cumulative F1-F5 dependency inheritance",
+  "first_order_architecture": {
+    "release": "V22",
+    "F1_features": 22,
+    "F2_features": 34,
+    "F3_features": 56,
+    "F4_features": 59,
+    "F5_features": 59,
+    "F1_RHS_only": true,
+    "F2_LHS_only": true,
+    "F3_inherits_F1_F2": true,
+    "F4_inherits_F1_F3": true,
+    "F5_inherits_F1_F4": true,
+    "first_order_direct_function_outputs": false,
+    "function_edges_scope": "second_order_function_rl_only",
+    "shared_training_files_verified_unchanged": 13,
+    "shared_training_integrity": "PASS",
+    "master_controller": "train_master_v14.py",
+    "shared_backend": "v14_backend.py",
+    "Function_RL_and_MARL_training_architecture": "unchanged"
+  },
+  "individual_audits": {
+    "F3": {
+      "release": "V22",
+      "F3_features": 56,
+      "F3_encoded_input_width": 112,
+      "F3_contract_parameters": 73,
+      "inherits": "F1 RHS + F2 LHS + F3 dependencies",
+      "direct_function_outputs_consumed": false,
+      "audit": "passed"
+    },
+    "F4": {
+      "release": "V22",
+      "F4_features": 59,
+      "F4_encoded_input_width": 118,
+      "F4_functional_responsibilities": [
+        "F4.1",
+        "F4.2",
+        "F4.3"
+      ],
+      "F4_dependency_candidates": 288,
+      "cumulative_dependencies_inherited_from": "F1-F3",
+      "direct_function_model_outputs_consumed": false,
+      "higher_order_function_links_in_individual_module": false,
+      "shared_training_files_changed": false,
+      "audit": "passed"
+    },
+    "F5": {
+      "release": "V22",
+      "F5_features": 59,
+      "F5_encoded_input_width": 118,
+      "F5_parameter_requirements": 144,
+      "F5_functional_responsibilities": [
+        "F5.1",
+        "F5.2",
+        "F5.3"
+      ],
+      "cumulative_dependencies_inherited_from": "F1-F4",
+      "direct_function_model_outputs_consumed": false,
+      "shared_training_files_changed": false,
+      "audit": "passed"
+    }
+  },
+  "dependency_registers": {
+    "F1_F4_function_parameter_rows": 1138,
+    "F5_cumulative_requirement_rows": 1278,
+    "F5_inherited_canonical_rows": 1134,
+    "F5_additional_requirement_rows": 144,
+    "canonical_unique_LHS_RHS_dependency_ids": 1278,
+    "F4_candidate_requirement_count": 288,
+    "F3_named_contract_parameters": 73
+  },
+  "registered_features": {
+    "F1": 22,
+    "F2": 34,
+    "F3": 56,
+    "F4": 59,
+    "F5": 59,
+    "F6": 8,
+    "F7": 8
+  },
+  "integrated_training": {
+    "master_controller": "train_master_v14.py",
+    "backend": "v14_backend.py",
+    "controller_schedule_unchanged": true,
+    "Function_RL_and_MARL_code_unchanged": true,
+    "protected_files_count": 13,
+    "protected_files_all_byte_identical_to_V21_baseline": true,
+    "protected_file_results": {
+      "train_master_v14.py": true,
+      "v14_backend.py": true,
+      "g1/training.py": true,
+      "g1/individual_loss_v17.py": true,
+      "g1/feedback_v17.py": true,
+      "train_v13.py": true,
+      "train_dnn.py": true,
+      "config/master_schedule_v14.json": true,
+      "config/backend_v14.example.json": true,
+      "legacy_v10/function_rl.py": true,
+      "legacy_v10/train_ppo.py": true,
+      "legacy_v10/architecture_v11.py": true,
+      "legacy_v10/sequence.py": true
+    },
+    "master_self_test": "PASS (warm-up, joint updates, DNN freeze, checkpoints, resume)"
+  },
+  "tests": {
+    "pytest": "50 passed",
+    "main_check": "PASS",
+    "check_v22_architecture": "PASS"
+  },
+  "limitations": [
+    "Dependency requirements are mapped, but some LHS/RHS producer calculations remain pending or partial.",
+    "No real market data training or profitability validation was performed.",
+    "PyArrow was unavailable, so end-to-end Parquet ingestion/replay was not verified.",
+    "F4/F5 assessment modules do not submit broker orders.",
+    "Existing checkpoints trained against older feature dimensions may require regeneration and retraining through the same V14 master controller."
+  ]
+}

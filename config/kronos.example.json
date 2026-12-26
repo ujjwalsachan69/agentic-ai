@@ -1,0 +1,11 @@
+{
+  "tokenizer_id": "NeoQuasar/Kronos-Tokenizer-base",
+  "model_id": "NeoQuasar/Kronos-small",
+  "max_context": 512,
+  "temperature": 1.0,
+  "top_p": 0.9,
+  "sample_count": 1,
+  "confidence": 0.5,
+  "adapter_checkpoint": null,
+  "device": null
+}

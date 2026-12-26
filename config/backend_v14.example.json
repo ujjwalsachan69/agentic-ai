@@ -1,0 +1,165 @@
+{
+  "registry": "config/features_v24.json",
+  "learning_rate": 0.001,
+  "critic_weight": 0.5,
+  "models": {
+    "F1": {
+      "level": "dnn",
+      "dataset": "datasets/F1",
+      "individual_loss": {
+        "direction_weight": 1.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      },
+      "target_semantics": "signed_direction"
+    },
+    "F2": {
+      "level": "dnn",
+      "dataset": "datasets/F2",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F3": {
+      "level": "dnn",
+      "dataset": "datasets/F3",
+      "responsibilities": ["F3.1_boundary", "F3.2_stop_loss", "F3.3_take_profit"],
+      "responsibility_target_field": "responsibility_labels",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F4": {
+      "level": "dnn",
+      "dataset": "datasets/F4",
+      "responsibilities": ["inverse_movement", "restoration"],
+      "responsibility_target_field": "responsibility_labels",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F5": {
+      "level": "dnn",
+      "dataset": "datasets/F5",
+      "responsibilities": ["F5.1", "F5.2", "F5.3"],
+      "responsibility_target_field": "responsibility_labels",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F6": {
+      "level": "dnn",
+      "dataset": "datasets/F6",
+      "responsibilities": ["F6.1", "F6.2", "F6.3"],
+      "responsibility_target_field": "responsibility_labels",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F7": {
+      "level": "dnn",
+      "dataset": "datasets/F7",
+      "individual_loss": {
+        "direction_weight": 0.0,
+        "direction_margin": 1.0,
+        "neutral_band": 0.1,
+        "feedback_strength": 0.0,
+        "max_feedback_multiplier": 3.0
+      }
+    },
+    "F1-F2": {
+      "level": "function_rl",
+      "dataset": "datasets/F1-F2",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "F2-F3": {
+      "level": "function_rl",
+      "dataset": "datasets/F2-F3",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "F3-F4": {
+      "level": "function_rl",
+      "dataset": "datasets/F3-F4",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "F4-F5": {
+      "level": "function_rl",
+      "dataset": "datasets/F4-F5",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "F5-F6": {
+      "level": "function_rl",
+      "dataset": "datasets/F5-F6",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "F6-F7": {
+      "level": "function_rl",
+      "dataset": "datasets/F6-F7",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "entry": {
+      "level": "marl",
+      "dataset": "datasets/entry",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    },
+    "exit": {
+      "level": "marl",
+      "dataset": "datasets/exit",
+      "observation_dim": 0,
+      "action_count": 0,
+      "train_end_ms": 0,
+      "validation_start_ms": 0,
+      "trajectory_provenance": "REPLACE_WITH_VERIFIED_SOURCE"
+    }
+  }
+}

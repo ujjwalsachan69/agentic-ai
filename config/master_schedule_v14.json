@@ -1,0 +1,10 @@
+{
+  "warmup_cycles": 1,
+  "joint_cycles": 10,
+  "dnn_batches": 100,
+  "rl_batches": 20,
+  "marl_batches": 5,
+  "batch_size": 256,
+  "seed": 42,
+  "freeze_dnn_every": 5
+}

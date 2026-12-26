@@ -1,0 +1,1492 @@
+{
+  "F1": [
+    {
+      "name": "bar_open",
+      "layer": "RHS5",
+      "path": "open",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_high",
+      "layer": "RHS5",
+      "path": "high",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_low",
+      "layer": "RHS5",
+      "path": "low",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_close",
+      "layer": "RHS5",
+      "path": "close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_volume",
+      "layer": "RHS5",
+      "path": "volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "range_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.range",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_change_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close_change",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "volume_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "open_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.open",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "high_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.high",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "low_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.low",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "close_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.close",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "volume_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.volume",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "open_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.open",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "high_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.high",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "low_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.low",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "close_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.close",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "volume_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.volume",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "trend_1m",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_contiguous",
+      "layer": "RHS3",
+      "path": "contiguous",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    }
+  ],
+  "F2": [
+    {
+      "name": "ltp",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_bid",
+      "layer": "LHS1",
+      "path": "bid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_ask",
+      "layer": "LHS1",
+      "path": "ask",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "bid_depth_raw",
+      "layer": "LHS1",
+      "path": "bid_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "ask_depth_raw",
+      "layer": "LHS1",
+      "path": "ask_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_buy_qty",
+      "layer": "LHS1",
+      "path": "buy_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_sell_qty",
+      "layer": "LHS1",
+      "path": "sell_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint",
+      "layer": "LHS2",
+      "path": "midpoint",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "mid_velocity",
+      "layer": "LHS2",
+      "path": "mid_velocity",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "buy_volume",
+      "layer": "LHS2",
+      "path": "buy_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "sell_volume",
+      "layer": "LHS2",
+      "path": "sell_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty",
+      "layer": "LHS2",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty",
+      "layer": "LHS2",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty",
+      "layer": "LHS2",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty",
+      "layer": "LHS2",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty",
+      "layer": "LHS2",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty",
+      "layer": "LHS2",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "book_valid",
+      "layer": "LHS3",
+      "path": "book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_known",
+      "layer": "LHS3",
+      "path": "flow_known",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_valid",
+      "layer": "LHS3",
+      "path": "spread_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_imbalance",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_context_imbalance",
+      "layer": "LHS4",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_window_ready",
+      "layer": "LHS4",
+      "path": "conditions.window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_book_valid",
+      "layer": "LHS4",
+      "path": "conditions.book_valid",
+      "max_age_ms": 3000
+    }
+  ],
+  "F3": [
+    {
+      "name": "bar_open",
+      "layer": "RHS5",
+      "path": "open",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_high",
+      "layer": "RHS5",
+      "path": "high",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_low",
+      "layer": "RHS5",
+      "path": "low",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_close",
+      "layer": "RHS5",
+      "path": "close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_volume",
+      "layer": "RHS5",
+      "path": "volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "range_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.range",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_change_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close_change",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "volume_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "open_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.open",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "high_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.high",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "low_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.low",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "close_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.close",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "volume_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.volume",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "open_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.open",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "high_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.high",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "low_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.low",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "close_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.close",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "volume_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.volume",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "trend_1m",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_contiguous",
+      "layer": "RHS3",
+      "path": "contiguous",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "ltp",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_bid",
+      "layer": "LHS1",
+      "path": "bid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_ask",
+      "layer": "LHS1",
+      "path": "ask",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "bid_depth_raw",
+      "layer": "LHS1",
+      "path": "bid_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "ask_depth_raw",
+      "layer": "LHS1",
+      "path": "ask_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_buy_qty",
+      "layer": "LHS1",
+      "path": "buy_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_sell_qty",
+      "layer": "LHS1",
+      "path": "sell_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint",
+      "layer": "LHS2",
+      "path": "midpoint",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "mid_velocity",
+      "layer": "LHS2",
+      "path": "mid_velocity",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "buy_volume",
+      "layer": "LHS2",
+      "path": "buy_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "sell_volume",
+      "layer": "LHS2",
+      "path": "sell_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty",
+      "layer": "LHS2",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty",
+      "layer": "LHS2",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty",
+      "layer": "LHS2",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty",
+      "layer": "LHS2",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty",
+      "layer": "LHS2",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty",
+      "layer": "LHS2",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "book_valid",
+      "layer": "LHS3",
+      "path": "book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_known",
+      "layer": "LHS3",
+      "path": "flow_known",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_valid",
+      "layer": "LHS3",
+      "path": "spread_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_imbalance",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_context_imbalance",
+      "layer": "LHS4",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_window_ready",
+      "layer": "LHS4",
+      "path": "conditions.window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_book_valid",
+      "layer": "LHS4",
+      "path": "conditions.book_valid",
+      "max_age_ms": 3000
+    }
+  ],
+  "F4": [
+    {
+      "name": "bar_open",
+      "layer": "RHS5",
+      "path": "open",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_high",
+      "layer": "RHS5",
+      "path": "high",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_low",
+      "layer": "RHS5",
+      "path": "low",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_close",
+      "layer": "RHS5",
+      "path": "close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_volume",
+      "layer": "RHS5",
+      "path": "volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "range_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.range",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_change_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close_change",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "volume_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "open_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.open",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "high_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.high",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "low_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.low",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "close_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.close",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "volume_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.volume",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "open_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.open",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "high_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.high",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "low_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.low",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "close_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.close",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "volume_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.volume",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "trend_1m",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_contiguous",
+      "layer": "RHS3",
+      "path": "contiguous",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "ltp",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_bid",
+      "layer": "LHS1",
+      "path": "bid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_ask",
+      "layer": "LHS1",
+      "path": "ask",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "bid_depth_raw",
+      "layer": "LHS1",
+      "path": "bid_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "ask_depth_raw",
+      "layer": "LHS1",
+      "path": "ask_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_buy_qty",
+      "layer": "LHS1",
+      "path": "buy_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_sell_qty",
+      "layer": "LHS1",
+      "path": "sell_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint",
+      "layer": "LHS2",
+      "path": "midpoint",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "mid_velocity",
+      "layer": "LHS2",
+      "path": "mid_velocity",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "buy_volume",
+      "layer": "LHS2",
+      "path": "buy_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "sell_volume",
+      "layer": "LHS2",
+      "path": "sell_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty",
+      "layer": "LHS2",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty",
+      "layer": "LHS2",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty",
+      "layer": "LHS2",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty",
+      "layer": "LHS2",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty",
+      "layer": "LHS2",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty",
+      "layer": "LHS2",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "book_valid",
+      "layer": "LHS3",
+      "path": "book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_known",
+      "layer": "LHS3",
+      "path": "flow_known",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_valid",
+      "layer": "LHS3",
+      "path": "spread_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_imbalance",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_context_imbalance",
+      "layer": "LHS4",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_window_ready",
+      "layer": "LHS4",
+      "path": "conditions.window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_book_valid",
+      "layer": "LHS4",
+      "path": "conditions.book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint_change",
+      "layer": "LHS2",
+      "path": "mid_change",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_window_count",
+      "layer": "LHS2",
+      "path": "window_count",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_sequence_gap",
+      "layer": "LHS2",
+      "path": "sequence_gap",
+      "max_age_ms": 3000
+    }
+  ],
+  "F5": [
+    {
+      "name": "bar_open",
+      "layer": "RHS5",
+      "path": "open",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_high",
+      "layer": "RHS5",
+      "path": "high",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_low",
+      "layer": "RHS5",
+      "path": "low",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_close",
+      "layer": "RHS5",
+      "path": "close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "bar_volume",
+      "layer": "RHS5",
+      "path": "volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "range_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.range",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_change_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close_change",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "close_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "volume_1m",
+      "layer": "RHS4",
+      "path": "timeframes.1.volume",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "open_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.open",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "high_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.high",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "low_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.low",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "close_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.close",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "volume_3m",
+      "layer": "RHS4",
+      "path": "timeframes.3.volume",
+      "max_age_ms": 240000
+    },
+    {
+      "name": "open_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.open",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "high_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.high",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "low_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.low",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "close_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.close",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "volume_5m",
+      "layer": "RHS4",
+      "path": "timeframes.5.volume",
+      "max_age_ms": 360000
+    },
+    {
+      "name": "trend_1m",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_contiguous",
+      "layer": "RHS3",
+      "path": "contiguous",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "rhs_direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "ltp",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_bid",
+      "layer": "LHS1",
+      "path": "bid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "best_ask",
+      "layer": "LHS1",
+      "path": "ask",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "bid_depth_raw",
+      "layer": "LHS1",
+      "path": "bid_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "ask_depth_raw",
+      "layer": "LHS1",
+      "path": "ask_depth",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_buy_qty",
+      "layer": "LHS1",
+      "path": "buy_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "aggressive_sell_qty",
+      "layer": "LHS1",
+      "path": "sell_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty_raw",
+      "layer": "LHS1",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint",
+      "layer": "LHS2",
+      "path": "midpoint",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "mid_velocity",
+      "layer": "LHS2",
+      "path": "mid_velocity",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "buy_volume",
+      "layer": "LHS2",
+      "path": "buy_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "sell_volume",
+      "layer": "LHS2",
+      "path": "sell_volume",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_bid_qty",
+      "layer": "LHS2",
+      "path": "cancel_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "cancel_ask_qty",
+      "layer": "LHS2",
+      "path": "cancel_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_bid_qty",
+      "layer": "LHS2",
+      "path": "add_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "add_ask_qty",
+      "layer": "LHS2",
+      "path": "add_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_bid_qty",
+      "layer": "LHS2",
+      "path": "execute_bid_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "execute_ask_qty",
+      "layer": "LHS2",
+      "path": "execute_ask_qty",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "book_valid",
+      "layer": "LHS3",
+      "path": "book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_known",
+      "layer": "LHS3",
+      "path": "flow_known",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_valid",
+      "layer": "LHS3",
+      "path": "spread_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_imbalance",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_context_imbalance",
+      "layer": "LHS4",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_window_ready",
+      "layer": "LHS4",
+      "path": "conditions.window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context_book_valid",
+      "layer": "LHS4",
+      "path": "conditions.book_valid",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "midpoint_change",
+      "layer": "LHS2",
+      "path": "mid_change",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_window_count",
+      "layer": "LHS2",
+      "path": "window_count",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_sequence_gap",
+      "layer": "LHS2",
+      "path": "sequence_gap",
+      "max_age_ms": 3000
+    }
+  ],
+  "F6": [
+    {
+      "name": "price",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "close",
+      "layer": "RHS5",
+      "path": "close",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "trend",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    }
+  ],
+  "F7": [
+    {
+      "name": "price",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "range",
+      "layer": "RHS4",
+      "path": "timeframes.1.range",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    }
+  ]
+}

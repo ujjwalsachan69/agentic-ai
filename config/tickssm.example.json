@@ -1,0 +1,8 @@
+{
+  "hf_repo": "koderAP/TickSSM-3-3.5M",
+  "filename": "tickssm_v3_3.5m.pt",
+  "tau_sec": 120.0,
+  "confidence": 0.5,
+  "adapter_checkpoint": null,
+  "device": null
+}

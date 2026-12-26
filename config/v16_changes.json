@@ -1,0 +1,9 @@
+{
+  "base": "v15",
+  "authorized_baseline_changes": [
+    "main.py",
+    "train_dnn.py",
+    "train_v13.py"
+  ],
+  "reason": "final source audit corrections"
+}

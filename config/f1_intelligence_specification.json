@@ -1,0 +1,152 @@
+{
+  "release": "V18",
+  "schema_version": 1,
+  "artifact_type": "function_requirement_specification",
+  "status": "requirements_only_not_implemented",
+  "base_release": "V17",
+  "change_policy": {
+    "mode": "append_only",
+    "only_new_file": "config/f1_intelligence_specification.json",
+    "existing_files_may_be_modified": false,
+    "dependency_definitions_changed": false,
+    "runtime_behavior_changed": false
+  },
+  "function": "F1",
+  "title": "Intraday market diagnosis, candle anticipation, confirmation and human-approved directional recommendation",
+  "purpose": "F1 is the pre-trade market-intelligence function. It diagnoses the live intraday market, anticipates likely one-minute and five-minute directional and candlestick behaviour, checks those anticipations against subsequent actual candles, and issues a directional recommendation only after the anticipated behaviour is confirmed. The recommendation remains pending until human confirmation.",
+  "scope": {
+    "stage": "pre_trade_market_diagnosis",
+    "primary_instrument": "MNQ",
+    "contextual_instruments": [
+      "ES",
+      "RTY",
+      "YM"
+    ],
+    "optional_contextual_instrument": "NQ",
+    "multi_symbol_rule": "Each instrument must retain its own timestamped candle series and symbol identity. Context from configured related instruments may inform F1's MNQ diagnosis internally, but must not bypass F1 or be passed upstream as raw cross-symbol market data.",
+    "session_orientation": "Intraday and session-aware; diagnosis must distinguish changes within the trading session rather than assume one direction for the entire day."
+  },
+  "functional_responsibilities": [
+    {
+      "id": "F1-01",
+      "name": "Intraday chart and market-state diagnosis",
+      "requirements": [
+        "Maintain a coherent intraday view of the current session and its evolving price structure.",
+        "Represent the current market state, including directional trend, range, transition, expansion, contraction, momentum, exhaustion and structural change where the available evidence supports them.",
+        "Present relevant session context and reference levels when supplied by the eventual data dependencies.",
+        "Keep diagnosis time-stamped and distinguish current-session observations from prior-session context."
+      ]
+    },
+    {
+      "id": "F1-02",
+      "name": "One-minute and five-minute anticipation",
+      "requirements": [
+        "Produce separate directional hypotheses for the one-minute and five-minute horizons.",
+        "For each horizon, anticipate bullish, bearish or neutral behaviour; do not force a directional prediction when evidence is insufficient.",
+        "Anticipate expected candlestick behaviour, not direction alone. Relevant attributes include expected body direction and relative size, expected upper and lower wick behaviour, expected range or range expansion/contraction, close-location behaviour and likely continuation, rejection, reversal or breakout characteristics.",
+        "Record the forecast origin time, horizon, expected behaviour, confidence and explicit invalidation conditions so later candles can be assessed against the forecast without hindsight.",
+        "Keep the one-minute and five-minute forecasts independently assessable; agreement or disagreement between them must be visible rather than silently averaged away."
+      ]
+    },
+    {
+      "id": "F1-03",
+      "name": "Actual-candle observation and forecast confirmation",
+      "requirements": [
+        "Observe subsequent actual market candles after each anticipation and compare their realised direction and candlestick characteristics with the forecast made earlier.",
+        "Use only information that was available at the relevant time. A candle used as completed-candle confirmation must be closed; an unfinished candle may be displayed as developing evidence but must not be treated as a completed confirmation.",
+        "Evaluate confirmation separately for the one-minute and five-minute forecasts.",
+        "A forecast is confirmed only when the configured, prospectively defined confirmation conditions are met by subsequent actual candles. A forecast that is contradicted, invalidated or not confirmed within its validity window must not produce a directional recommendation.",
+        "Retain both the original forecast and the subsequent observed candles or their verified summary so forecast quality can be audited."
+      ]
+    },
+    {
+      "id": "F1-04",
+      "name": "Directional recommendation eligibility",
+      "requirements": [
+        "F1 may maintain an internal bullish, bearish or neutral hypothesis before confirmation, but must not publish it as an actionable directional recommendation before actual candles confirm the anticipated behaviour.",
+        "After confirmation, issue bullish, bearish or neutral recommendation status with the supporting horizon or horizons, confidence, confirmation evidence and invalidation conditions.",
+        "When the one-minute and five-minute evidence conflicts, is incomplete, stale or invalidated, F1 must be able to withhold a directional recommendation and report no-trade/neutral status.",
+        "F1 does not select order prices, position size, execution tactics or trade protection. Those responsibilities remain outside this F1 specification."
+      ]
+    },
+    {
+      "id": "F1-05",
+      "name": "Human confirmation gate",
+      "requirements": [
+        "Every directional recommendation must enter an awaiting-human-confirmation state.",
+        "Record the human decision as approved, rejected or pending, together with its timestamp and the recommendation version being reviewed.",
+        "Only an approved, still-valid recommendation may be released through the existing F1 downstream boundary.",
+        "A rejected, expired, invalidated or unreviewed recommendation must not activate downstream trading decisions. A later materially changed recommendation requires a new human decision."
+      ]
+    },
+    {
+      "id": "F1-06",
+      "name": "F1-owned cross-symbol context",
+      "requirements": [
+        "Where configured, F1 may use contemporaneous ES, RTY, YM and optional NQ context to assess broader market alignment or divergence relative to MNQ.",
+        "Cross-symbol context must remain attributed to its source instrument and timestamp inside F1's own diagnosis.",
+        "Only F1's resulting MNQ directional intelligence and its confirmation/approval state may cross the established F1 output boundary. Raw related-instrument candles, indicators or independent signals must not be routed directly to F2-F7, Function RL or MARL by this specification."
+      ]
+    }
+  ],
+  "decision_lifecycle": [
+    "DIAGNOSING",
+    "ANTICIPATING",
+    "OBSERVING_ACTUAL_CANDLES",
+    "CONFIRMED",
+    "RECOMMENDATION_ISSUED",
+    "AWAITING_HUMAN_CONFIRMATION",
+    "APPROVED",
+    "REJECTED",
+    "INVALIDATED",
+    "EXPIRED",
+    "NO_DIRECTIONAL_RECOMMENDATION"
+  ],
+  "minimum_information_to_retain_per_forecast": [
+    "forecast_id",
+    "instrument",
+    "forecast_created_at",
+    "forecast_horizon",
+    "predicted_direction",
+    "anticipated_candlestick_attributes",
+    "confidence_or_calibrated_score",
+    "forecast_valid_until",
+    "invalidation_conditions",
+    "subsequent_actual_candle_reference_or_verified_summary",
+    "confirmation_status",
+    "confirmation_timestamp",
+    "human_decision_status",
+    "human_decision_timestamp"
+  ],
+  "existing_architecture_boundary": {
+    "f1_output": "F1-owned, MNQ-specific directional diagnosis/recommendation, with forecast confirmation and human-approval status.",
+    "downstream": "Preserve the existing sampled F1 intelligence boundary to the already-defined Function RL and MARL architecture. This release does not alter their observations, actions, training, rewards or interfaces.",
+    "no_raw_bypass": true,
+    "no_execution_authority": true
+  },
+  "dependency_policy": {
+    "dependency_mapping": "deferred_until_F1_through_F7_requirements_are_documented",
+    "rhs5_rhs4_rhs3_rhs2": "No dependency fields, calculations, schemas, paths, update frequencies or formulas are assigned by this file.",
+    "lhs": "F1 must not consume LHS inputs. This is a functional exclusion for F1, not a mapping or alteration of any other function dependency.",
+    "future_mapping_rule": "After the functional requirements of F1-F7 are complete, map each required input and calculation to the appropriate existing RHS/LHS layer, then determine which dependencies are genuinely necessary."
+  },
+  "validation_requirements": [
+    "Measure one-minute and five-minute directional performance independently on chronological out-of-sample sessions.",
+    "Measure candlestick-attribute forecast accuracy and confirmation accuracy separately from directional accuracy.",
+    "Report false-confirmation rate, invalidation rate, recommendation coverage, neutral/no-recommendation rate and time from anticipation to confirmation.",
+    "Evaluate confidence calibration and performance by session segment and market regime; do not rely only on aggregate accuracy.",
+    "Preserve forecast timestamps and use strict causal evaluation so future candles cannot leak into forecast inputs or confirmation decisions."
+  ],
+  "explicitly_deferred_decisions": [
+    "Whether the five-minute forecast is defined over five one-minute candles or a single five-minute candle, and the exact bar-interval convention.",
+    "Exact confirmation thresholds, candle-attribute tolerances, validity windows and confidence thresholds.",
+    "Exact chart fields, reference-level calculations, indicators, features, input schemas and data freshness rules.",
+    "The model architecture, pretrained model selection, training procedure and optimisation parameters."
+  ],
+  "non_goals_for_v18": [
+    "No code implementation or runtime activation of this specification.",
+    "No edits to config/features.json, config/pipeline.json or any existing dependency/configuration file.",
+    "No changes to F2-F7, Function RL, MARL, master training, the V17 individual feedback loss or existing model interfaces.",
+    "No new agent, model, order execution component or trading rule implementation."
+  ]
+}

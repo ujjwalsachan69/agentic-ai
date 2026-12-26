@@ -1,0 +1,7 @@
+{
+  "symbol": "MNQ",
+  "horizon_seconds": 60,
+  "kronos_checkpoint": null,
+  "tickssm_checkpoint": null,
+  "bar_window": 256
+}

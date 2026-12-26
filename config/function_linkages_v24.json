@@ -1,0 +1,40 @@
+{
+  "release": "V24",
+  "first_order_input": "validated_public_foundation_packages",
+  "prohibited_first_order_inputs": [
+    "unapproved LHS/RHS derived dependency layers",
+    "another individual function's prediction or decision",
+    "foundation-model hidden representations"
+  ],
+  "function_rl_pairs": [
+    "F1-F2",
+    "F2-F3",
+    "F3-F4",
+    "F4-F5",
+    "F5-F6",
+    "F6-F7"
+  ],
+  "marl_groups": {
+    "entry": ["F1", "F2", "F3"],
+    "exit": ["F4", "F5", "F6", "F7"],
+    "outer_decision": "trade_or_no_trade"
+  },
+  "parallel_dependency_injection": {
+    "LHS5": {
+      "provider": "TickSSM3",
+      "individual_consumers": ["F6", "F7"],
+      "higher_level_consumers": ["F5-F6", "F6-F7", "exit"]
+    },
+    "RHS1": {
+      "provider": "Kronos",
+      "individual_consumers": ["F6", "F7"],
+      "higher_level_consumers": ["F5-F6", "F6-F7", "exit"]
+    }
+  },
+  "raw_market_input": {
+    "ohlcv": "Kronos adapter input only",
+    "ticks": "TickSSM3 adapter input only",
+    "function_model_features": false
+  },
+  "execution_and_trade_records": "Runtime evidence for position management and completed-trade learning; not LHS/RHS feature libraries."
+}

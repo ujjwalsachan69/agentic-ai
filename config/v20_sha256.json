@@ -1,0 +1,11 @@
+{
+  "README.md": "a163acabadcad6bc0b0c80775b60379eee0732c7f0ddd135bd9cf8046ca5d323",
+  "main.py": "eb43ce3bccefc57ccf963cc90cec75e5ce196ad695be19c65dc509260d62544e",
+  "config/features.json": "a6080932bb718c22b75d52e1cb6fd3200a02aab700f42c57643b1adf2a257321",
+  "config/v16_sha256.json": "4fc70032da91807541a3d8190ce6a44e313bd0b2964eff217dab9b9a6409182e",
+  "config/f3_intelligence_specification.json": "4942d8b89f2399ec0ec751d78bfde856a384dd475af24615291b3d29849bd4da",
+  "g1/f3_intelligence_v20.py": "a67a5a6ac408725c324b189464575120f5de5cb59711f9741b8f6db0e690d4ca",
+  "check_v20_f3.py": "b0ce004a59e1c406683409ad4f33f622cd62940c26cedc0e5205b313dcc78c1c",
+  "tests/test_f3_intelligence_v20.py": "fbf69eb9f24a50c1395728dfa9a6eed3e7b3689b0aa9f05e524e7ec8142ac16b",
+  "V20_F3_INDIVIDUAL_INTELLIGENCE.md": "23bf1fdcfa559df765925d065c3f1a0a127230ab5228b465bd384e9e2cd6bb64"
+}

@@ -1,0 +1,912 @@
+{
+  "release": "V20",
+  "schema_version": 1,
+  "artifact_type": "individual_function_intelligence_specification",
+  "status": "F3_individual_intelligence_appended_dependency_calculations_pending",
+  "base_release": "V19",
+  "change_policy": {
+    "mode": "append_only_for_F3",
+    "F1_feature_registry_unchanged": true,
+    "F2_feature_registry_unchanged": true,
+    "existing_F3_features_preserved_as_prefix": true,
+    "training_files_modified": false,
+    "shared_training_controller_modified": false,
+    "shared_training_backend_modified": false,
+    "Function_RL_and_MARL_modified": false,
+    "dependency_engines_modified": false,
+    "new_trainer_added": false
+  },
+  "function": "F3",
+  "title": "Executed-trade registration, order-flow-led protective SL management, and candlestick-led TP/opposite-order management",
+  "purpose": "F3 is the individual trade-management intelligence. It registers the actual executed position, manages protective SL only in the negative position-relative territory using order-flow permissibility as the higher-priority signal, and manages the opposite-side TP order only in the positive position-relative territory using the one-minute candlestick range represented by the RHS dependency chain as the higher-priority signal, with order flow supporting target execution.",
+  "scope": {
+    "stage": "post_F2_release_and_actual_execution",
+    "individual_intelligence_only": true,
+    "internal_functions": [
+      "F3.1_trade_registration",
+      "F3.2_order_flow_led_SL_management",
+      "F3.3_candlestick_led_TP_management"
+    ],
+    "no_direct_F1_or_F2_model_feature_link": true,
+    "dependency_rule": "F3 consumes the latest causal values produced by the corresponding LHS/RHS dependencies. F3 does not duplicate F1/F2 model outputs as direct DNN features. The RHS dependency chain must represent the F1-governed anticipated positive candle range; the LHS dependency chain must represent current order-flow alignment and permissible inverse flow.",
+    "instrument": "MNQ",
+    "bar_interval_for_TP": "1-minute candlestick dependency stream"
+  },
+  "position_relative_coordinate": {
+    "variable": "f3_directional_balance",
+    "position_direction": "f3_position_direction: +1 long, -1 short",
+    "formula": "B = position_direction * (current_ltp - entry_price)",
+    "zero_reference": "f3_zero_balance_price = actual executed entry price",
+    "meaning": "B is positive when price moves in favour of the position and negative when price moves against it.",
+    "territories": {
+      "SL": "-R_SL <= B < 0; negative territory, governed primarily by LHS order-flow permissibility",
+      "ZERO": "B = 0; shared entry reference boundary, neither positive nor negative territory",
+      "TP": "0 < B <= R_TP; positive territory, governed primarily by RHS one-minute candlestick extension"
+    },
+    "outer_boundaries": {
+      "sl_boundary_price": "entry_price - position_direction * R_SL",
+      "tp_boundary_price": "entry_price + position_direction * R_TP"
+    },
+    "non_interference": "SL calculations must not migrate into positive TP territory. TP calculations must not migrate into negative SL territory. Zero is the common reference boundary only. A protective order already resting in the market remains subject to actual order status even when the current balance is positive."
+  },
+  "functional_responsibilities": [
+    {
+      "id": "F3.1",
+      "name": "Executed order registration and live position state",
+      "requirements": [
+        "Register only actual executed entry fills, not F2 proposals or unfilled submitted quantities.",
+        "Maintain trade ID, entry time, executed entry price, executed quantity, current net position, remaining quantity and position direction.",
+        "Maintain the latest acknowledged protective SL and opposite-side order price, quantity and status from actual order records.",
+        "Recalculate position-relative balance from the actual entry reference and the latest causal LHS1 price.",
+        "Refresh state on each new fill, reduction, cancellation or relevant order-status event.",
+        "Do not infer execution or closure from a model score."
+      ]
+    },
+    {
+      "id": "F3.2",
+      "name": "Order-flow-led SL management in negative territory",
+      "requirements": [
+        "Manage SL only over the negative directional-balance territory from -R_SL up to the zero entry reference.",
+        "Give LHS order-flow imbalance, its P1-P2 difference, inverse pressure, persistence and liquidity change higher priority than candle structure when determining permissible adverse movement.",
+        "Use LHS3 to define the permissible inverse-flow boundary, permissible adverse price range and safe SL distance from LHS2 calculations.",
+        "Keep the protective SL within the calculated permissible adverse boundary; do not extend it merely because the market continues moving adversely.",
+        "Use RHS candle structure as supporting context, not as a replacement for the LHS protective boundary.",
+        "Distinguish a dependency boundary breach from actual SL execution recorded by LHS5."
+      ]
+    },
+    {
+      "id": "F3.3",
+      "name": "Candlestick-led TP and opposite-side order management in positive territory",
+      "requirements": [
+        "Manage TP only over the positive directional-balance territory from zero to the current permissible positive extension represented by the RHS2 dependency output.",
+        "Use one-minute OHLCV and RHS4 candle calculations, then RHS3 structural conditions and RHS2 cumulative permissible extension.",
+        "The positive range must represent the F1-governed anticipated directional candle range through the RHS dependency chain; F3 must not create an independent market-direction forecast or accept a direct F1 model feature in this individual-intelligence specification.",
+        "Give candle continuation, range, momentum, swing, acceptance/rejection and exhaustion conditions higher priority in defining the permissible TP extension.",
+        "Use LHS order flow, target-side liquidity and LHS3 execution eligibility to support or constrain the opposite-side target order; order flow must not independently enlarge the RHS permissible candle range.",
+        "Maintain, advance, reduce or reposition the opposite-side order only within the current positive permissible range and its execution constraints."
+      ]
+    }
+  ],
+  "continuous_refresh": {
+    "market_dependency_refresh": "Use the existing V19 generic F3 export triggers: LHS4 after the LHS1\u2192LHS2\u2192LHS3\u2192LHS4 update chain, and RHS2 after the RHS5\u2192RHS4\u2192RHS3\u2192RHS2 update chain. This refreshes F3 after each completed dependency-chain update, rather than on stale isolated raw inputs.",
+    "current_value_selection": "Select latest dependency output available at or before the F3 decision timestamp. Enforce each feature max_age_ms. Expired or unavailable values remain null and must not be converted to neutral values.",
+    "trade_state_refresh": "RHS1/LHS5 actual fill/order-state changes must refresh F3.1 trade context. This source is specified here but is not currently routed through the V19 market feature registry; the ledger/runtime join remains a required integration task.",
+    "causality": "No future LHS observations, incomplete future candles, post-decision fills or future dependency outputs may enter the current F3 state."
+  },
+  "parameter_registry": [
+    {
+      "name": "f3_trade_id",
+      "function": "F3.1",
+      "meaning": "Unique identity of the executed trade being managed.",
+      "calculation_or_semantics": "Use the immutable trade identifier from the actual trade record.",
+      "dependency": "RHS1",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry"
+    },
+    {
+      "name": "f3_entry_timestamp_ms",
+      "function": "F3.1",
+      "meaning": "Timestamp at which the entry fill became observable.",
+      "calculation_or_semantics": "Use the actual fill availability timestamp; never the order submission timestamp as a substitute.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "Unix milliseconds"
+    },
+    {
+      "name": "f3_entry_price",
+      "function": "F3.1",
+      "meaning": "Actual executed entry price.",
+      "calculation_or_semantics": "For multiple entry fills, volume-weighted average: sum(fill_price \u00d7 fill_qty) / sum(fill_qty).",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "price"
+    },
+    {
+      "name": "f3_entry_quantity",
+      "function": "F3.1",
+      "meaning": "Total executed entry quantity.",
+      "calculation_or_semantics": "Sum actual entry fill quantities; do not use submitted quantity.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_exit_filled_quantity",
+      "function": "F3.1",
+      "meaning": "Quantity already closed by actual exit fills.",
+      "calculation_or_semantics": "Sum actual exit fill quantities observable by the decision timestamp.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_current_position_quantity",
+      "function": "F3.1",
+      "meaning": "Remaining signed position quantity.",
+      "calculation_or_semantics": "Position direction \u00d7 max(0, entry quantity \u2212 exit filled quantity), adjusted for separately recorded adds/reductions if present.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_position_direction",
+      "function": "F3.1",
+      "meaning": "Trade direction sign.",
+      "calculation_or_semantics": "+1 for long; \u22121 for short; reject unknown or zero direction while an open position is claimed.",
+      "dependency": "RHS1",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry"
+    },
+    {
+      "name": "f3_remaining_position_quantity",
+      "function": "F3.1",
+      "meaning": "Absolute quantity still requiring management.",
+      "calculation_or_semantics": "Absolute value of current net position quantity.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_current_ltp",
+      "function": "F3.1",
+      "meaning": "Latest market price used for the position-relative coordinate.",
+      "calculation_or_semantics": "Latest causal LHS1 price available at the F3 decision timestamp.",
+      "dependency": "LHS1",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "price"
+    },
+    {
+      "name": "f3_directional_balance",
+      "function": "F3.1",
+      "meaning": "Signed distance from entry, positive in the trade direction and negative against it.",
+      "calculation_or_semantics": "position_direction \u00d7 (current_ltp \u2212 entry_price).",
+      "dependency": "RHS1 + LHS1",
+      "implementation_status": "requires_trade_context_join_and_runtime_calculation",
+      "unit": "price"
+    },
+    {
+      "name": "f3_zero_balance_price",
+      "function": "F3.1",
+      "meaning": "The zero reference separating SL and TP territories.",
+      "calculation_or_semantics": "Equal to the actual executed entry price; it is not a moving market threshold.",
+      "dependency": "RHS1",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "price"
+    },
+    {
+      "name": "f3_existing_sl_price",
+      "function": "F3.1",
+      "meaning": "Currently active protective stop price.",
+      "calculation_or_semantics": "Use the latest acknowledged active SL order, not merely the last proposed price.",
+      "dependency": "LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "price"
+    },
+    {
+      "name": "f3_existing_sl_quantity",
+      "function": "F3.1",
+      "meaning": "Quantity covered by the active protective stop.",
+      "calculation_or_semantics": "Sum remaining active SL order quantity after fills/cancellations.",
+      "dependency": "LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_opposite_order_price",
+      "function": "F3.1",
+      "meaning": "Currently active opposite-side target order price.",
+      "calculation_or_semantics": "Use the latest acknowledged live order price.",
+      "dependency": "LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "price"
+    },
+    {
+      "name": "f3_opposite_order_quantity",
+      "function": "F3.1",
+      "meaning": "Remaining quantity on the opposite-side target order.",
+      "calculation_or_semantics": "Submitted quantity minus actual fills and cancellations.",
+      "dependency": "LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_trade_state_valid",
+      "function": "F3.1",
+      "meaning": "Whether the trade and order records form a valid, causally consistent state.",
+      "calculation_or_semantics": "Require an observable entry, valid direction, positive remaining quantity for an open trade, and no future-dated fills/orders.",
+      "dependency": "RHS1 / LHS5",
+      "implementation_status": "requires_trade_ledger_validation"
+    },
+    {
+      "name": "f3_imbalance_p1",
+      "function": "F3.2",
+      "meaning": "First user-designated order-flow imbalance observation.",
+      "calculation_or_semantics": "Use the dependency-defined P1 observation without silently redefining its sampling role.",
+      "dependency": "LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation"
+    },
+    {
+      "name": "f3_imbalance_p2",
+      "function": "F3.2",
+      "meaning": "Second user-designated order-flow imbalance observation.",
+      "calculation_or_semantics": "Use the dependency-defined P2 observation without silently redefining its sampling role.",
+      "dependency": "LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation"
+    },
+    {
+      "name": "f3_imbalance_difference",
+      "function": "F3.2",
+      "meaning": "Difference between the two designated imbalance values.",
+      "calculation_or_semantics": "P1 \u2212 P2, preserving the user-defined P1/P2 ordering.",
+      "dependency": "LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation"
+    },
+    {
+      "name": "f3_inverse_flow_pressure",
+      "function": "F3.2",
+      "meaning": "Order-flow pressure opposing the open position.",
+      "calculation_or_semantics": "Orient the dependency-calculated order-flow pressure against f3_position_direction.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation",
+      "unit": "normalized flow"
+    },
+    {
+      "name": "f3_inverse_flow_persistence",
+      "function": "F3.2",
+      "meaning": "Persistence of order flow opposing the position.",
+      "calculation_or_semantics": "Measure consecutive observations or elapsed duration under the later LHS2 definition.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation",
+      "unit": "events or milliseconds"
+    },
+    {
+      "name": "f3_supportive_liquidity",
+      "function": "F3.2",
+      "meaning": "Resting liquidity supporting the open position.",
+      "calculation_or_semantics": "Use depth on the position-supporting side of the book.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "partly_available_as_bid_ask_depth; directional_derivation_pending",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_supportive_liquidity_change",
+      "function": "F3.2",
+      "meaning": "Change in supportive resting liquidity.",
+      "calculation_or_semantics": "Current supportive depth minus the preceding dependency-defined reference depth.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_liquidity_withdrawal",
+      "function": "F3.2",
+      "meaning": "Withdrawal of liquidity supporting the position.",
+      "calculation_or_semantics": "Aggregate cancellations/withdrawals on the position-supporting side over the dependency-defined window.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "raw_cancel_fields_available; directional_window_calculation_pending",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_liquidity_replenishment",
+      "function": "F3.2",
+      "meaning": "Replenishment of liquidity supporting the position.",
+      "calculation_or_semantics": "Aggregate additions/replenishment on the position-supporting side over the dependency-defined window.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "raw_add_fields_available; directional_window_calculation_pending",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_adverse_price_excursion",
+      "function": "F3.2",
+      "meaning": "Current price excursion against the open position.",
+      "calculation_or_semantics": "max(0, \u2212f3_directional_balance).",
+      "dependency": "RHS1 + LHS1",
+      "implementation_status": "requires_trade_context_join_and_runtime_calculation",
+      "unit": "price"
+    },
+    {
+      "name": "f3_current_spread_ticks",
+      "function": "F3.2",
+      "meaning": "Current executable spread measured in ticks.",
+      "calculation_or_semantics": "Use the existing LHS2 spread_ticks value.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "ticks"
+    },
+    {
+      "name": "f3_permissible_inverse_flow_range",
+      "function": "F3.2",
+      "meaning": "Maximum inverse order-flow condition still permitted while F3 manages protection.",
+      "calculation_or_semantics": "A signed/normalized LHS3 boundary derived from LHS2 imbalance, persistence and liquidity conditions; the exact scale and threshold remain a dependency decision.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_permissible_adverse_price_range",
+      "function": "F3.2",
+      "meaning": "Maximum adverse price distance permitted from the zero/entry reference.",
+      "calculation_or_semantics": "Nonnegative price-distance magnitude R_SL; its territory is \u2212R_SL through zero in directional-balance coordinates.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition",
+      "unit": "price"
+    },
+    {
+      "name": "f3_sl_execution_buffer",
+      "function": "F3.2",
+      "meaning": "Allowance for spread and execution uncertainty in protective placement.",
+      "calculation_or_semantics": "Dependency-calculated allowance using current spread and the configured execution constraints; not an arbitrary extra risk budget.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition",
+      "unit": "price or ticks"
+    },
+    {
+      "name": "f3_sl_safe_distance",
+      "function": "F3.2",
+      "meaning": "Permitted safe distance from entry for the protective SL.",
+      "calculation_or_semantics": "A dependency output constrained by the maximum permissible adverse range; it must not extend beyond R_SL.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition",
+      "unit": "price"
+    },
+    {
+      "name": "f3_sl_boundary_price",
+      "function": "F3.2",
+      "meaning": "Price corresponding to the outer edge of SL territory.",
+      "calculation_or_semantics": "entry_price \u2212 position_direction \u00d7 R_SL.",
+      "dependency": "RHS1 + LHS3",
+      "implementation_status": "requires_trade_context_join_and_lhs3_boundary"
+    },
+    {
+      "name": "f3_sl_flow_permissible",
+      "function": "F3.2",
+      "meaning": "Whether inverse order flow remains within the permissible LHS boundary.",
+      "calculation_or_semantics": "Compare the current LHS2 inverse-flow measures with the LHS3 permissible inverse-flow condition.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_sl_price_range_permissible",
+      "function": "F3.2",
+      "meaning": "Whether the position-relative balance remains inside the negative SL territory.",
+      "calculation_or_semantics": "True only when \u2212R_SL \u2264 f3_directional_balance \u2264 0; zero is the shared entry boundary.",
+      "dependency": "RHS1 + LHS1 + LHS3",
+      "implementation_status": "requires_trade_context_join_and_lhs3_boundary"
+    },
+    {
+      "name": "f3_sl_trigger_condition",
+      "function": "F3.2",
+      "meaning": "Dependency condition indicating that protective management has reached its trigger boundary.",
+      "calculation_or_semantics": "LHS3 condition derived from permissible inverse flow and adverse-price boundary; actual order execution is not inferred from this flag.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_sl_order_triggered",
+      "function": "F3.2",
+      "meaning": "Whether the protective SL actually executed.",
+      "calculation_or_semantics": "Read actual fill/order status; do not infer execution from a model score or boundary estimate.",
+      "dependency": "LHS5",
+      "implementation_status": "ledger_context_required_not_in_current_market_feature_registry"
+    },
+    {
+      "name": "f3_sl_management_permitted",
+      "function": "F3.2",
+      "meaning": "Whether F3 is still permitted to manage the SL.",
+      "calculation_or_semantics": "Requires valid trade state, negative/zero SL territory, permissible inverse flow, and valid current dependency data.",
+      "dependency": "RHS1 + LHS1 + LHS2 + LHS3 + LHS5",
+      "implementation_status": "requires_f3_decision_assembly"
+    },
+    {
+      "name": "f3_candle_open_1m",
+      "function": "F3.3",
+      "meaning": "One-minute candle open.",
+      "calculation_or_semantics": "Read the relevant causal one-minute OHLCV candle.",
+      "dependency": "RHS5",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_high_1m",
+      "function": "F3.3",
+      "meaning": "One-minute candle high.",
+      "calculation_or_semantics": "Read the relevant causal one-minute OHLCV candle.",
+      "dependency": "RHS5",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_low_1m",
+      "function": "F3.3",
+      "meaning": "One-minute candle low.",
+      "calculation_or_semantics": "Read the relevant causal one-minute OHLCV candle.",
+      "dependency": "RHS5",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_close_1m",
+      "function": "F3.3",
+      "meaning": "One-minute candle close.",
+      "calculation_or_semantics": "Read only after the bar is complete under the RHS timestamp convention.",
+      "dependency": "RHS5",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_volume_1m",
+      "function": "F3.3",
+      "meaning": "One-minute candle volume.",
+      "calculation_or_semantics": "Read the corresponding one-minute OHLCV volume.",
+      "dependency": "RHS5",
+      "implementation_status": "available_in_v19_dependency_output",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_candle_range_1m",
+      "function": "F3.3",
+      "meaning": "One-minute high-low range.",
+      "calculation_or_semantics": "high_1m \u2212 low_1m.",
+      "dependency": "RHS5 \u2192 RHS4",
+      "implementation_status": "range_available_in_v19; explicit_F3_alias_pending",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_body_1m",
+      "function": "F3.3",
+      "meaning": "Absolute one-minute candle body.",
+      "calculation_or_semantics": "abs(close_1m \u2212 open_1m).",
+      "dependency": "RHS5 \u2192 RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_upper_wick_1m",
+      "function": "F3.3",
+      "meaning": "One-minute upper wick length.",
+      "calculation_or_semantics": "high_1m \u2212 max(open_1m, close_1m).",
+      "dependency": "RHS5 \u2192 RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_lower_wick_1m",
+      "function": "F3.3",
+      "meaning": "One-minute lower wick length.",
+      "calculation_or_semantics": "min(open_1m, close_1m) \u2212 low_1m.",
+      "dependency": "RHS5 \u2192 RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_directional_candle_progress",
+      "function": "F3.3",
+      "meaning": "Candle progress oriented to the open position direction.",
+      "calculation_or_semantics": "Position-direction-adjusted candle progress, with the precise intrabar/completed-bar convention defined in RHS4.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price or normalized value"
+    },
+    {
+      "name": "f3_candle_range_expansion",
+      "function": "F3.3",
+      "meaning": "Expansion of current one-minute range relative to the dependency reference window.",
+      "calculation_or_semantics": "Current range compared with the RHS4 reference range statistic.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field"
+    },
+    {
+      "name": "f3_candle_range_contraction",
+      "function": "F3.3",
+      "meaning": "Contraction of current one-minute range relative to the dependency reference window.",
+      "calculation_or_semantics": "Current range compared with the RHS4 reference range statistic.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field"
+    },
+    {
+      "name": "f3_candle_momentum_persistence",
+      "function": "F3.3",
+      "meaning": "Persistence of favourable candle movement.",
+      "calculation_or_semantics": "Measure repeated position-direction-consistent candle progress over the RHS4 reference window.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field"
+    },
+    {
+      "name": "f3_confirmed_swing_high",
+      "function": "F3.3",
+      "meaning": "Latest causally confirmed swing high.",
+      "calculation_or_semantics": "Use only a swing whose confirmation is available at the F3 decision timestamp.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_confirmed_swing_low",
+      "function": "F3.3",
+      "meaning": "Latest causally confirmed swing low.",
+      "calculation_or_semantics": "Use only a swing whose confirmation is available at the F3 decision timestamp.",
+      "dependency": "RHS4",
+      "implementation_status": "requires_rhs4_derived_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_candle_continuation_condition",
+      "function": "F3.3",
+      "meaning": "Whether one-minute structure supports further movement in the position direction.",
+      "calculation_or_semantics": "RHS3 static condition based on RHS4 candle structure and the directional reference state.",
+      "dependency": "RHS4 \u2192 RHS3",
+      "implementation_status": "requires_rhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_candle_rejection_condition",
+      "function": "F3.3",
+      "meaning": "Whether one-minute structure rejects further favourable extension.",
+      "calculation_or_semantics": "RHS3 static condition based on rejection/acceptance around the relevant structural level.",
+      "dependency": "RHS4 \u2192 RHS3",
+      "implementation_status": "requires_rhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_candle_exhaustion_condition",
+      "function": "F3.3",
+      "meaning": "Whether favourable candle movement is exhausted.",
+      "calculation_or_semantics": "RHS3 static condition based on candle range, momentum and structural context.",
+      "dependency": "RHS4 \u2192 RHS3",
+      "implementation_status": "requires_rhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_f1_anticipated_positive_range",
+      "function": "F3.3",
+      "meaning": "Positive directional range anticipated by the F1 market diagnosis and represented through the RHS dependency chain.",
+      "calculation_or_semantics": "RHS2 must publish the causally valid, position-direction-oriented positive extension; F3 does not take a direct F1 model-output feature.",
+      "dependency": "RHS5 \u2192 RHS4 \u2192 RHS3 \u2192 RHS2",
+      "implementation_status": "requires_rhs2_f1_anticipated_range_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_remaining_positive_range",
+      "function": "F3.3",
+      "meaning": "Remaining favourable range from current directional balance to the RHS2 positive boundary.",
+      "calculation_or_semantics": "max(0, f3_f1_anticipated_positive_range \u2212 max(0, f3_directional_balance)).",
+      "dependency": "RHS1 + LHS1 + RHS2",
+      "implementation_status": "requires_trade_context_join_and_rhs2_range_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_tp_boundary_price",
+      "function": "F3.3",
+      "meaning": "Price corresponding to the outer edge of TP territory.",
+      "calculation_or_semantics": "entry_price + position_direction \u00d7 f3_f1_anticipated_positive_range.",
+      "dependency": "RHS1 + RHS2",
+      "implementation_status": "requires_trade_context_join_and_rhs2_range_field",
+      "unit": "price"
+    },
+    {
+      "name": "f3_tp_supportive_orderflow",
+      "function": "F3.3",
+      "meaning": "Whether current order flow supports the candle-based favourable extension.",
+      "calculation_or_semantics": "Orient LHS2 flow/imbalance to position direction and compare with LHS3 target-side execution conditions.",
+      "dependency": "LHS1 \u2192 LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs2_lhs3_target_support_conditions"
+    },
+    {
+      "name": "f3_tp_supportive_flow_persistence",
+      "function": "F3.3",
+      "meaning": "Persistence of order flow supporting TP extension.",
+      "calculation_or_semantics": "Measure duration/consecutive observations of supportive LHS2 flow.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_dependency_calculation"
+    },
+    {
+      "name": "f3_target_side_liquidity",
+      "function": "F3.3",
+      "meaning": "Resting liquidity relevant to the opposite-side target order.",
+      "calculation_or_semantics": "Use depth on the target execution side at the current/anticipated target region.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_target_side_depth_calculation",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_target_liquidity_change",
+      "function": "F3.3",
+      "meaning": "Migration, withdrawal or replenishment of target-side liquidity.",
+      "calculation_or_semantics": "Compare current target-side depth with the dependency-defined preceding reference.",
+      "dependency": "LHS1 \u2192 LHS2",
+      "implementation_status": "requires_lhs2_target_side_depth_calculation",
+      "unit": "contracts"
+    },
+    {
+      "name": "f3_opposite_order_safe_distance",
+      "function": "F3.3",
+      "meaning": "Safe distance for maintaining or repositioning the opposite-side target order.",
+      "calculation_or_semantics": "Constrain the candidate order distance by remaining positive candle range and LHS3 reach/fill, liquidity and premature-execution conditions.",
+      "dependency": "RHS2 + LHS2 + LHS3",
+      "implementation_status": "requires_rhs2_lhs2_lhs3_calculation",
+      "unit": "price or ticks"
+    },
+    {
+      "name": "f3_opposite_order_execution_eligible",
+      "function": "F3.3",
+      "meaning": "Whether the target-side order satisfies execution safety conditions.",
+      "calculation_or_semantics": "LHS3 static eligibility using target-side liquidity, spread, reach/fill and premature-execution constraints.",
+      "dependency": "LHS2 \u2192 LHS3",
+      "implementation_status": "requires_lhs3_static_condition_definition"
+    },
+    {
+      "name": "f3_tp_range_permissible",
+      "function": "F3.3",
+      "meaning": "Whether favourable movement remains inside the permitted positive candle range.",
+      "calculation_or_semantics": "True only when 0 \u2264 f3_directional_balance \u2264 f3_f1_anticipated_positive_range and current RHS3 conditions remain valid.",
+      "dependency": "RHS1 + LHS1 + RHS2 + RHS3",
+      "implementation_status": "requires_trade_context_join_and_rhs_range_fields"
+    },
+    {
+      "name": "f3_tp_management_permitted",
+      "function": "F3.3",
+      "meaning": "Whether F3 is still permitted to manage the opposite-side TP order.",
+      "calculation_or_semantics": "Requires valid trade state, positive/zero TP territory, valid RHS3/RHS2 candle range, and LHS2/LHS3 execution support.",
+      "dependency": "RHS1 + LHS1 + LHS2 + LHS3 + RHS2 + RHS3 + LHS5",
+      "implementation_status": "requires_f3_decision_assembly"
+    },
+    {
+      "name": "f3_sl_territory_active",
+      "function": "F3.2",
+      "meaning": "Whether the current position-relative balance is in the SL territory.",
+      "calculation_or_semantics": "True when \u2212R_SL \u2264 B < 0; zero is the shared entry boundary and is not a separate positive/negative territory.",
+      "dependency": "RHS1 + LHS1 + LHS3",
+      "implementation_status": "requires_trade_context_join_and_lhs3_boundary"
+    },
+    {
+      "name": "f3_zero_boundary_active",
+      "function": "F3.1",
+      "meaning": "Whether current price is exactly at the entry-relative zero boundary.",
+      "calculation_or_semantics": "True when B = 0 within the dependency-defined tick/precision tolerance.",
+      "dependency": "RHS1 + LHS1",
+      "implementation_status": "requires_trade_context_join"
+    },
+    {
+      "name": "f3_tp_territory_active",
+      "function": "F3.3",
+      "meaning": "Whether current position-relative balance is in the TP territory.",
+      "calculation_or_semantics": "True when 0 < B \u2264 R_TP; zero is the shared entry boundary.",
+      "dependency": "RHS1 + LHS1 + RHS2",
+      "implementation_status": "requires_trade_context_join_and_rhs2_range_field"
+    },
+    {
+      "name": "f3_sl_boundary_breached",
+      "function": "F3.2",
+      "meaning": "Whether the negative SL territory boundary or its higher-priority inverse-flow condition is breached.",
+      "calculation_or_semantics": "True when B < \u2212R_SL or the LHS3 permissible inverse-flow condition fails.",
+      "dependency": "LHS2 + LHS3 + RHS1 + LHS1",
+      "implementation_status": "requires_dependency_calculations"
+    },
+    {
+      "name": "f3_tp_boundary_breached",
+      "function": "F3.3",
+      "meaning": "Whether the positive TP territory or its higher-priority candle condition is breached.",
+      "calculation_or_semantics": "True when B > R_TP or RHS3/RHS2 no longer supports the permissible positive extension; LHS conditions remain execution support.",
+      "dependency": "RHS2 + RHS3 + RHS4 + RHS5 + RHS1 + LHS1",
+      "implementation_status": "requires_dependency_calculations"
+    },
+    {
+      "name": "f3_management_breach_reason",
+      "function": "F3.1/F3.2/F3.3",
+      "meaning": "Exact reason F3 can no longer continue the affected management responsibility.",
+      "calculation_or_semantics": "Enumerated reason: SL inverse-flow boundary, SL adverse-price boundary, TP candle boundary, TP extension boundary, invalid/stale dependency data, actual SL fill, or trade closed.",
+      "dependency": "F3 decision assembly",
+      "implementation_status": "requires_f3_decision_assembly"
+    },
+    {
+      "name": "f3_management_authority_status",
+      "function": "F3.1/F3.2/F3.3",
+      "meaning": "Whether the current F3 management responsibility remains valid.",
+      "calculation_or_semantics": "Continue only while trade state and the applicable SL/TP territory and dependency conditions remain valid.",
+      "dependency": "F3 decision assembly",
+      "implementation_status": "requires_f3_decision_assembly"
+    }
+  ],
+  "dependency_mapping": {
+    "LHS1": {
+      "role": "Raw order-flow and live executable market input.",
+      "required_fields": [
+        "price",
+        "bid",
+        "ask",
+        "bid_depth",
+        "ask_depth",
+        "buy_qty",
+        "sell_qty",
+        "cancel_bid_qty",
+        "cancel_ask_qty",
+        "add_bid_qty",
+        "add_ask_qty",
+        "execute_bid_qty",
+        "execute_ask_qty"
+      ]
+    },
+    "LHS2": {
+      "role": "Derived order-flow imbalance, P1/P2 difference, inverse/supportive pressure, persistence, liquidity changes, spread and excursion inputs.",
+      "required_outputs": [
+        "imbalance_p1",
+        "imbalance_p2",
+        "imbalance_difference",
+        "inverse_flow_pressure",
+        "inverse_flow_persistence",
+        "supportive_liquidity",
+        "supportive_liquidity_change",
+        "liquidity_withdrawal",
+        "liquidity_replenishment",
+        "target_side_liquidity",
+        "target_liquidity_change"
+      ]
+    },
+    "LHS3": {
+      "role": "Static protective and execution conditions.",
+      "required_outputs": [
+        "permissible_inverse_flow_range",
+        "permissible_adverse_price_range",
+        "sl_execution_buffer",
+        "sl_safe_distance",
+        "sl_trigger_condition",
+        "target_order_execution_eligible",
+        "opposite_order_safe_distance"
+      ]
+    },
+    "LHS4": {
+      "role": "Cumulative order-flow interpretation and readiness context used as a refresh/quality signal.",
+      "required_outputs": [
+        "flow_context",
+        "resting_context_imbalance",
+        "window_ready",
+        "book_valid"
+      ]
+    },
+    "LHS5": {
+      "role": "Actual order decisions, fills, active SL and opposite-order state.",
+      "required_records": [
+        "entry_fill",
+        "exit_fill",
+        "active_sl_order",
+        "active_opposite_order",
+        "order_status",
+        "fill_status"
+      ]
+    },
+    "RHS5": {
+      "role": "Raw one-minute OHLCV.",
+      "required_fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    "RHS4": {
+      "role": "Derived one-minute candlestick values.",
+      "required_outputs": [
+        "candle_range",
+        "candle_body",
+        "upper_wick",
+        "lower_wick",
+        "directional_candle_progress",
+        "range_expansion",
+        "range_contraction",
+        "momentum_persistence",
+        "confirmed_swing_high",
+        "confirmed_swing_low"
+      ]
+    },
+    "RHS3": {
+      "role": "Static candle/structure conditions.",
+      "required_outputs": [
+        "continuation_condition",
+        "rejection_condition",
+        "exhaustion_condition",
+        "structural_validity"
+      ]
+    },
+    "RHS2": {
+      "role": "Cumulative RHS interpretation and permissible positive extension representing F1-governed anticipated candle range.",
+      "required_outputs": [
+        "f1_anticipated_positive_range",
+        "remaining_positive_range",
+        "tp_range_valid"
+      ]
+    },
+    "RHS1": {
+      "role": "Actual trade record and position context.",
+      "required_fields": [
+        "trade_id",
+        "entry_timestamp_ms",
+        "entry_price",
+        "entry_quantity",
+        "position_direction",
+        "exit_filled_quantity",
+        "trade_state"
+      ]
+    }
+  },
+  "model_feature_registry": {
+    "file": "config/features.json",
+    "function_key": "F3",
+    "existing_features_preserved": 10,
+    "appended_current_dependency_features": 33,
+    "total_F3_features": 43,
+    "note": "Only fields already emitted by the V19 dependency engine are appended to the training feature registry. Parameters requiring future LHS2/LHS3/RHS4/RHS3/RHS2 calculations or RHS1/LHS5 trade-ledger context are defined in this specification but are not inserted as dummy/null-only DNN inputs. They are added to the registry when their dependency outputs or approved runtime source become available."
+  },
+  "shared_training_integration": {
+    "uses_existing_individual_dnn": "F3",
+    "shared_controller": "train_master_v14.py",
+    "shared_backend": "v14_backend.py",
+    "input_dimension": "Automatically follows the F3 entry in config/features.json; existing missing-value encoding remains in use.",
+    "training_order_changed": false,
+    "optimizer_or_loss_changed": false,
+    "individual_loss_changed": false,
+    "pair_function_rl_changed": false,
+    "marl_changed": false,
+    "new_trainer": false,
+    "separate_F3_training_pipeline": false
+  },
+  "handoff_boundary": {
+    "scope": "F3 only; describes when F3 no longer retains the affected management responsibility. It does not implement or specify F4.",
+    "required_state_parameters": [
+      "f3_trade_state_valid",
+      "f3_sl_management_permitted",
+      "f3_tp_management_permitted",
+      "f3_sl_boundary_breached",
+      "f3_tp_boundary_breached",
+      "f3_management_breach_reason",
+      "f3_management_authority_status"
+    ],
+    "rule": "F3 continues only while the trade context is valid and the applicable negative SL or positive TP territory remains permissible under its governing dependency priority. A failed SL condition affects SL management; a failed TP condition affects TP management. Actual filled/closed state must be reconciled before any further management.",
+    "no_F4_implementation": true
+  },
+  "explicitly_deferred": [
+    "Exact P1/P2 observation definitions and sampling interval; V20 preserves the user-defined difference formula P1 \u2212 P2 without assigning an unsupported observation order.",
+    "LHS2 calculation formulas for P1/P2, persistence, directional liquidity and target-side liquidity.",
+    "LHS3 numerical/static thresholds and safe-distance equations.",
+    "RHS4 candle-derived feature formulas and causally confirmed swing rules.",
+    "RHS3 continuation/rejection/exhaustion criteria.",
+    "RHS2 field that carries the F1-governed anticipated positive range.",
+    "RHS1/LHS5 actual trade/order ledger routing into F3.1 runtime context.",
+    "F3 supervised label definitions, reward design, Function RL/MARL interaction and F4 implementation."
+  ],
+  "non_goals_for_v20": [
+    "No edits to the shared training controller, backend, optimizer, loss engine or dataset split code.",
+    "No F1/F2 feature or linkage changes.",
+    "No new dependency calculations or altered dependency-layer formulas.",
+    "No direct F1/F2 output feature links into F3.",
+    "No Function RL or MARL observation/action/reward/interface changes.",
+    "No F4 specification or implementation.",
+    "No live broker or order execution adapter."
+  ],
+  "v22_dependency_inheritance": {
+    "release": "V22",
+    "registry_feature_count": 56,
+    "inheritance": [
+      "F1 canonical RHS dependencies",
+      "F2 canonical LHS dependencies",
+      "F3-specific canonical LHS/RHS dependencies"
+    ],
+    "direct_function_outputs_consumed": false,
+    "shared_dependency_reuse": true,
+    "note": "Original V20 F3.1/F3.2/F3.3 parameter contract remains unchanged. V22 expands its active dependency feature registry cumulatively without altering the shared trainer."
+  }
+}

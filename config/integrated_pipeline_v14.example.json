@@ -1,0 +1,36 @@
+{
+  "schema": "integrated_regeneration_v14_v1",
+  "enabled": true,
+  "data_provider": {
+    "name": "REQUIRED_EXTERNAL_PROVIDER",
+    "source_data_hash": "REQUIRED_SHA256",
+    "label_provider": "REQUIRED_VERIFIED_LABEL_SOURCE",
+    "behavior_signal_provider": "REQUIRED_CROSS_FITTED_SIGNAL_SOURCE"
+  },
+  "walk_forward_windows": [
+    {
+      "foundation_train_start_ms": 0,
+      "foundation_train_end_ms": 864000000,
+      "function_train_start_ms": 950400000,
+      "function_train_end_ms": 1728000000,
+      "function_prediction_start_ms": 1814400000,
+      "function_prediction_end_ms": 2246400000,
+      "function_rl_train_start_ms": 2332800000,
+      "function_rl_train_end_ms": 2678400000,
+      "marl_train_start_ms": 2764800000,
+      "marl_train_end_ms": 3110400000,
+      "label_maturity_ms": 3600000,
+      "embargo_ms": 86400000
+    }
+  ],
+  "stages": {
+    "foundation_adaptation": {"command": ["python", "provider.py", "adapt-foundation", "--cycle", "{cycle}", "--output", "{output}"], "manifest": "runs/master_v14/regen/foundation.json"},
+    "function_datasets": {"command": ["python", "provider.py", "export-functions", "--cycle", "{cycle}", "--upstream", "{upstream_json}"], "manifest": "runs/master_v14/regen/functions.json"},
+    "function_checkpoint_export": {"command": ["python", "provider.py", "export-function-checkpoints", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/function_checkpoints.json"},
+    "out_of_sample_decisions": {"command": ["python", "provider.py", "predict-oos", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/oos_decisions.json"},
+    "function_rl_trajectories": {"command": ["python", "provider.py", "build-function-rl", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/function_rl.json"},
+    "function_rl_checkpoint_export": {"command": ["python", "provider.py", "export-function-rl-checkpoints", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/function_rl_checkpoints.json"},
+    "marl_trajectories": {"command": ["python", "provider.py", "build-marl", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/marl.json"},
+    "checkpoint_versions": {"command": ["python", "provider.py", "publish-cycle", "--cycle", "{cycle}"], "manifest": "runs/master_v14/regen/checkpoints.json"}
+  }
+}

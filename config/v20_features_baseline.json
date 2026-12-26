@@ -1,0 +1,52 @@
+{
+  "F4": [
+    {
+      "name": "price",
+      "layer": "LHS1",
+      "path": "price",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "spread_ticks",
+      "layer": "LHS2",
+      "path": "spread_ticks",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "resting_imbalance",
+      "layer": "LHS2",
+      "path": "resting_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_imbalance",
+      "layer": "LHS2",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "window_ready",
+      "layer": "LHS3",
+      "path": "window_ready",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "flow_context",
+      "layer": "LHS4",
+      "path": "flow_imbalance",
+      "max_age_ms": 3000
+    },
+    {
+      "name": "trend",
+      "layer": "RHS3",
+      "path": "timeframes.1.direction",
+      "max_age_ms": 120000
+    },
+    {
+      "name": "direction",
+      "layer": "RHS2",
+      "path": "direction",
+      "max_age_ms": 120000
+    }
+  ]
+}

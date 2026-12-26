@@ -1,0 +1,19 @@
+test_checkpoint_config (test_pipeline.Tests.test_checkpoint_config) ... ok
+test_gap (test_pipeline.Tests.test_gap) ... ok
+test_late (test_pipeline.Tests.test_late) ... ok
+test_layers (test_pipeline.Tests.test_layers) ... ok
+test_ledger_groups (test_pipeline.Tests.test_ledger_groups) ... ok
+test_no_future (test_pipeline.Tests.test_no_future) ... ok
+test_open_time (test_pipeline.Tests.test_open_time) ... ok
+test_partial_line (test_pipeline.Tests.test_partial_line) ... ok
+test_registry_layers (test_pipeline.Tests.test_registry_layers) ... ok
+test_causal (test_v13.V13.test_causal) ... ok
+test_invalid_group (test_v13.V13.test_invalid_group) ... ok
+test_prediction (test_v13.V13.test_prediction) ... ok
+test_registry (test_v13.V13.test_registry) ... ok
+test_split (test_v13.V13.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.051s
+
+OK

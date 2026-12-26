@@ -1,0 +1,397 @@
+{
+  "release": "V22",
+  "schema_version": 1,
+  "purpose": "Retain F1/F2 and subsequent function-pair contracts exclusively for second-order Function RL; first-order individual feature registries consume canonical dependency layers only.",
+  "training": {
+    "backend": "v14_backend:create_backend",
+    "controller": "train_master_v14.py",
+    "controller_changed": false,
+    "training_order_changed": false,
+    "optimizer_or_loss_engine_changed": false,
+    "per_function_dnn_instances_preserved": true,
+    "note": "All individual DNNs, Function RL agents and MARL agents remain trained through the existing V14 master controller. Pair/three-function edges are second-order training/learning relationships only; they are never individual DNN feature inputs."
+  },
+  "feature_trigger_layers": {
+    "F1": [
+      "RHS2"
+    ],
+    "F2": [
+      "LHS4"
+    ],
+    "default": [
+      "LHS4",
+      "RHS2"
+    ]
+  },
+  "functions": {
+    "F1": {
+      "role": "pre-trade intraday market diagnosis, 1-minute/5-minute candle anticipation and confirmation, human-approved direction",
+      "primary_instrument": "MNQ",
+      "input_layers": [
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "excluded_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4"
+      ],
+      "layer_order": [
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "output_contract": {
+        "direction": "-1 bearish, 0 neutral/no recommendation, +1 bullish",
+        "confirmed": "0/1; subsequent actual candles confirmed the forecast",
+        "human_approved": "0/1; human approved this recommendation version",
+        "valid": "0/1; recommendation remains unexpired and not invalidated",
+        "confidence": "numeric value in [0,1]"
+      },
+      "cross_symbol_context": {
+        "requested_instruments": [
+          "ES",
+          "RTY",
+          "YM",
+          "NQ"
+        ],
+        "NQ_optional": true,
+        "policy": "Cross-symbol observations, when implemented, are consumed inside F1 through canonical RHS market dependencies. No F1 function output is passed to another individual function.",
+        "implementation_status": "deferred: V18 ingestion Engine and CSV reader are single-instrument MNQ and currently discard non-MNQ records"
+      }
+    },
+    "F2": {
+      "role": "Independent LHS-only order-flow intelligence: side-specific actual/anticipated order-flow assessment and safe bid/ask placement context.",
+      "input_layers": [
+        "LHS1",
+        "LHS2",
+        "LHS3",
+        "LHS4"
+      ],
+      "excluded_layers": [
+        "RHS5",
+        "RHS4",
+        "RHS3",
+        "RHS2"
+      ],
+      "upstream_function_sources": [],
+      "individual_intelligence_rule": "F2 consumes canonical LHS1-LHS4 values only. LHS5 is the actual decision/execution record store and is not an upstream model decision. F1-F2 pairing is second-order Function RL only.",
+      "second_order_pairing": "F1-F2 combination remains available in Function RL; this is not an individual F2 input.",
+      "placement_responsibilities": [
+        "maintain separate bid and ask candidate distances from LTP",
+        "reassess using current LHS spread, depth, liquidity and flow calculations",
+        "withhold/reposition/cancel placement candidates when LHS3 safety constraints fail"
+      ],
+      "output_contract": {
+        "bid_side_actual_flow_state": "F2-owned LHS-derived assessment; not passed into another individual DNN at first order.",
+        "ask_side_actual_flow_state": "F2-owned LHS-derived ask-side flow assessment",
+        "bid_side_anticipated_flow_state": "F2-owned LHS-derived bid-side anticipation assessment",
+        "ask_side_anticipated_flow_state": "F2-owned LHS-derived ask-side anticipation assessment",
+        "bid_candidate_price_and_distance": "LHS-derived placement candidate",
+        "ask_candidate_price_and_distance": "LHS-derived placement candidate",
+        "placement_safety_state": "F2-owned LHS3/LHS4 assessment"
+      }
+    }
+  },
+  "function_edges": [
+    {
+      "from": "F1",
+      "to": "F2",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    },
+    {
+      "from": "F2",
+      "to": "F3",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    },
+    {
+      "from": "F3",
+      "to": "F4",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    },
+    {
+      "from": "F4",
+      "to": "F5",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    },
+    {
+      "from": "F5",
+      "to": "F6",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    },
+    {
+      "from": "F6",
+      "to": "F7",
+      "scope": "second_order_function_rl_only",
+      "purpose": "Function-pair training/learning record only; not a first-order dependency input."
+    }
+  ],
+  "f1_to_f2_input_tape": {
+    "scope": "second_order_function_rl_historical_pair_records_only",
+    "individual_feature_export": "PROHIBITED_AND_NOT_USED",
+    "record_format": "JSONL",
+    "required_fields": [
+      "available_ms",
+      "valid_until_ms",
+      "direction",
+      "confirmed",
+      "human_approved",
+      "valid",
+      "confidence"
+    ],
+    "purpose": "Retain F1 forecast/approval history only when required to reconstruct second-order Function RL pair trajectories; it is not a first-order F2 feature.",
+    "causality": "Pair-level observations are selected as-of the pair decision timestamp; never use future records."
+  },
+  "scope_boundaries": {
+    "changed": [
+      "F2 first-order feature registry now uses LHS1-LHS4 only",
+      "F3/F4/F5 registries use cumulative canonical LHS/RHS dependency inheritance",
+      "function_edges are explicitly second-order Function RL only",
+      "individual feature export no longer consumes the F1 decision tape",
+      "Canonical dependency edges are separated from function-pair edges; pair edges exist only at second-order Function RL.",
+      "Dependency-layer edges are separated from function-pair edges.",
+      "F1 is RHS-only; F2 is LHS-only; F3/F4/F5 use cumulative canonical LHS/RHS dependencies.",
+      "Function-to-function combinations are scoped to second-order Function RL; MARL remains third-order outer trade/no-trade decision."
+    ],
+    "unchanged": [
+      "train_master_v14.py controller and schedule",
+      "v14_backend.py shared training backend",
+      "shared optimizer/checkpoint/resume mechanism",
+      "Function RL and MARL training implementation and interfaces",
+      "canonical LHS/RHS dependency ownership"
+    ],
+    "not_implemented_by_this_linkage_release": [
+      "new RHS indicators or complete chart-feature calculations",
+      "multi-symbol RHS ingestion for ES/RTY/YM/NQ",
+      "new LHS anticipation/replenishment/side-specific reach-fill calculations",
+      "F1 candle forecast/confirmation model heads or human approval UI",
+      "F2 actual/anticipated alignment model heads and dynamic safe-distance formulas",
+      "live broker order placement"
+    ]
+  },
+  "dependency_edges": [
+    {
+      "from": "RHS5",
+      "to": "F1",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS4",
+      "to": "F1",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS3",
+      "to": "F1",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS2",
+      "to": "F1",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS1",
+      "to": "F2",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS2",
+      "to": "F2",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS3",
+      "to": "F2",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS4",
+      "to": "F2",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS5",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS4",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS3",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS2",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS1",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS2",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS3",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS4",
+      "to": "F3",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS5",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS4",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS3",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS2",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS1",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS2",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS3",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS4",
+      "to": "F4",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS5",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS4",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS3",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "RHS2",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS1",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS2",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS3",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    },
+    {
+      "from": "LHS4",
+      "to": "F5",
+      "scope": "first_order_canonical_dependency",
+      "purpose": "Canonical LHS/RHS value or intermediate result only; never another individual function model output or decision."
+    }
+  ],
+  "function_rl_pairs": [
+    "F1-F2",
+    "F2-F3",
+    "F3-F4",
+    "F4-F5",
+    "F5-F6",
+    "F6-F7"
+  ],
+  "marl_groups": {
+    "entry": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "exit": [
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "outer_decision": "trade_or_no_trade",
+    "note": "Third-order outer coordination only. Individual functions do not consume MARL decisions."
+  }
+}

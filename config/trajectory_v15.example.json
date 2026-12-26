@@ -1,0 +1,17 @@
+{
+  "simulator": {
+    "tick_size": 0.25,
+    "tick_value": 0.5,
+    "fee_per_side": 0.0,
+    "slippage_ticks": 1,
+    "latency_ms": 100,
+    "reward_scale": 0.5,
+    "gamma": 0.99
+  },
+  "embargo_ms": 60000,
+  "sessions": [
+    {"id": "session_train", "split": "train", "quotes": "data/train_quotes.csv", "signals": "data/train_signals.jsonl"},
+    {"id": "session_validation", "split": "validation", "quotes": "data/validation_quotes.csv", "signals": "data/validation_signals.jsonl"},
+    {"id": "session_test", "split": "test", "quotes": "data/test_quotes.csv", "signals": "data/test_signals.jsonl"}
+  ]
+}

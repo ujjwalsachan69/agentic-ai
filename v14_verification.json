@@ -1,0 +1,51 @@
+{
+  "v13_integrity": {
+    "README.md": true,
+    "config/features.json": true,
+    "config/pipeline.json": true,
+    "g1/__init__.py": true,
+    "g1/io.py": true,
+    "g1/pipeline.py": true,
+    "g1/training.py": true,
+    "legacy_v10/architecture_v11.py": true,
+    "legacy_v10/function_rl.py": true,
+    "legacy_v10/pipeline.py": true,
+    "legacy_v10/sequence.py": true,
+    "legacy_v10/train_ppo.py": true,
+    "main.py": true,
+    "requirements.txt": true,
+    "sample/acceptance.json": true,
+    "sample/features.jsonl": true,
+    "sample/labels.csv": true,
+    "sample/ohlcv.csv": true,
+    "sample/order_flow.csv": true,
+    "sample/test_report.txt": true,
+    "tests/test_pipeline.py": true,
+    "tests/test_v13.py": true,
+    "train_dnn.py": true,
+    "train_v13.py": true
+  },
+  "all_v13_files_unchanged": true,
+  "master_protocol_methods": [
+    "evaluate",
+    "load",
+    "save",
+    "train_batch"
+  ],
+  "v13_supervised_entrypoint": "train_v13.py",
+  "master_entrypoint": "train_master_v14.py",
+  "backend_factory_connected": true,
+  "adapter_methods": [
+    "evaluate",
+    "load",
+    "save",
+    "train_batch"
+  ],
+  "real_trajectory_data": "not verified; external causal trajectories required",
+  "simulator": "not implemented",
+  "unit_tests": "15/15 passed",
+  "synthetic_integration": "15 real PyTorch models updated; resume and input-hash rejection passed",
+  "real_market_data": "not run",
+  "pyarrow": "not available for Parquet ingestion verification",
+  "method": "offline advantage-weighted behavior cloning and value regression; not PPO"
+}
